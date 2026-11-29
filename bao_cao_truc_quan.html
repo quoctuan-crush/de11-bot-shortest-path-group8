@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo Đề tài 11: Tìm lộ trình rẻ nhất qua Trạm BOT (UTH)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --canvas: #edf4fa;
+      --glass: rgba(255, 255, 255, 0.78);
+      --border: rgba(148, 163, 184, 0.42);
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      background: var(--canvas); color: var(--ink); line-height: 1.68;
+    }
+    .orbs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .orb { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.30; }
+    .layout {
+      max-width: 1400px; margin: 0 auto; padding: 24px 20px;
+      display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .toc { position: static !important; } }
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      backdrop-filter: blur(20px) saturate(175%);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 16px 38px -16px rgba(15,23,42,0.12);
+    }
+    .toc { position: sticky; top: 20px; padding: 18px; }
+    .toc h3 { margin: 10px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); }
+    .toc a:not(.btn) {
+      display: block; padding: 5px 10px; border-radius: 8px; text-decoration: none;
+      color: var(--muted); font-size: 13px; font-weight: 600; margin-bottom: 2px;
+    }
+    .toc a:not(.btn):hover, .toc a:not(.btn).active { background: rgba(15,76,129,0.1); color: var(--primary); }
+    .toc-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; padding: 9px 12px;
+      border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+    }
+    .btn-primary { background: var(--primary); color: #ffffff !important; border-color: var(--primary); }
+    .doc-body { padding: 30px 34px; }
+    .cover-box {
+      padding: 24px 26px; border-radius: 14px; margin-bottom: 24px;
+      background: linear-gradient(135deg, rgba(15,76,129,0.06), rgba(5,150,105,0.06));
+      border: 1px solid rgba(15,76,129,0.2);
+    }
+    .uth-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(15,76,129,0.16);
+    }
+    .uth-logo-pill {
+      background: rgba(255,255,255,0.96); padding: 8px 14px; border-radius: 10px;
+      border: 1px solid rgba(15,76,129,0.16); display: inline-flex; align-items: center;
+    }
+    .uth-logo-pill img { height: 46px; width: auto; display: block; }
+    .instructor-card {
+      font-size: 12.5px; line-height: 1.5; background: rgba(255,255,255,0.85);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    }
+    h1 { margin: 8px 0; font-size: 24px; line-height: 1.25; color: var(--primary); }
+    h2 { margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #cbd5e1; font-size: 19px; color: #0f172a; }
+    h3 { margin: 18px 0 8px; font-size: 15.5px; color: #1e293b; }
+    .formula {
+      background: #f8fafc; border-left: 3.5px solid var(--primary);
+      padding: 12px 18px; border-radius: 8px; margin: 12px 0; color: #0f172a;
+      overflow-x: auto;
+    }
+    .formula .katex-display { margin: 0.35em 0; }
+    .katex { font-size: 1.04em; }
+    .tbl-cap { text-align: center; font-style: italic; font-size: 13px; color: #334155; margin: 14px 0 6px; font-weight: 600; }
+    .tbl-wrap { overflow-x: auto; margin: 0 0 18px; border: 1px solid #d9d9d9; border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; background: #fff; }
+    th, td { padding: 6px 9px; border: 1px solid #d9d9d9; text-align: left; }
+    th { background: #e7ebef; color: #0f172a; font-weight: 700; }
+    figure { margin: 18px 0; text-align: center; }
+    figure img { width: 100%; max-width: 920px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; cursor: zoom-in; }
+    figcaption { margin-top: 6px; font-size: 12.5px; font-style: italic; color: var(--muted); }
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999; background: rgba(15,23,42,0.86);
+      backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 10px; background: #fff; }
+    @media print {
+      .orbs, .toc, .lightbox { display: none !important; }
+      .layout { display: block; max-width: 100%; padding: 0; }
+      .glass { background: #fff; box-shadow: none; border: none; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orbs">
+    <div class="orb" style="width:480px;height:480px;background:#0ea5e9;top:-120px;left:-100px;"></div>
+    <div class="orb" style="width:520px;height:520px;background:#10b981;top:25%;right:-120px;"></div>
+  </div>
+
+  <div class="layout">
+    <aside class="glass toc">
+      <div class="uth-logo-pill" style="width:100%;justify-content:center;margin-bottom:8px;">
+        <img src="./assets/logoUTH.png" alt="Logo UTH" style="height:36px;" />
+      </div>
+      <h3>Mục lục theo Đề 11</h3>
+      <a href="#sec0">Lời cảm ơn &amp; Giới thiệu</a>
+      <a href="#sec1">1 Bối cảnh &amp; Mô hình toán học</a>
+      <a href="#sec2">2 Thuật toán Dijkstra &amp; 2 Ví dụ</a>
+      <a href="#sec3">3 Dữ liệu 24 đỉnh, 36 cạnh, 10 BOT</a>
+      <a href="#sec4">4 Kết quả &amp; Đa tiêu chí (\(\alpha=0{,}7\))</a>
+      <a href="#sec5">5 Phân tích độ nhạy \(\alpha^*\) &amp; Tốc độ</a>
+      <a href="#sec6">6 Giải đáp 5 Câu hỏi Vấn đáp</a>
+      <a href="#sec7">7 Kết luận &amp; Tài liệu tham khảo</a>
+      <div class="toc-actions">
+        <a href="./web_demo.html" target="_blank" class="btn btn-primary">Mở Web Demo tương tác →</a>
+        <button type="button" class="btn" onclick="window.print()">In / Xuất PDF (A4)</button>
+      </div>
+    </aside>
+
+    <main class="glass doc-body">
+      <div class="cover-box">
+        <div class="uth-header">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="uth-logo-pill"><img src="./assets/logoUTH.png" alt="Logo UTH" /></div>
+            <div style="font-size:12px;font-weight:800;letter-spacing:0.04em;color:#0f4c81;text-transform:uppercase;">
+              Trường ĐH Giao thông Vận tải TP.HCM · Viện Công nghệ Thông tin và Điện, Điện tử
+            </div>
+          </div>
+          <div class="instructor-card">
+            <div><b>Giảng viên hướng dẫn:</b> Bùi Trọng Hiếu</div>
+            <div><b>Nhóm thực hiện:</b> Nhóm 8 (5 thành viên)</div>
+            <div><b>Liên hệ GVHD:</b> 0913156900 · hieu.bui@ut.edu.vn</div>
+            <div><b>Ngành áp dụng:</b> Kinh tế vận tải / XD CTGT</div>
+            <div><b>Chuẩn đầu ra:</b> CLO1, CLO2, CLO3 · Rubric A5.4</div>
+          </div>
+        </div>
+        <h1>Đề tài 11: Tìm lộ trình rẻ nhất có xét phí cầu đường qua các trạm thu phí BOT</h1>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">
+          Chương 8: Thuật toán Dijkstra trên đồ thị trọng số phức hợp \(G = (V, E, w)\), chuẩn hóa đa tiêu chí chia tham chiếu và phân tích độ nhạy \(\alpha \in [0, 1]\).
+        </p>
+      </div>
+
+      <section id="sec0">
+        <h2>Lời cảm ơn và Giới thiệu</h2>
+        <p>
+          Nhóm chúng em cảm ơn thầy Bùi Trọng Hiếu (SĐT: <code>0913156900</code>, Email: <code>hieu.bui@ut.edu.vn</code>)
+          đã hướng dẫn học phần Cấu trúc rời rạc. Báo cáo thực hiện đủ năm bước của Đề tài 11: dựng đồ thị vô hướng có trọng số chi phí quy đổi (\(|V| = 24\) đỉnh, \(|E| = 36\) cạnh, \(10\) trạm BOT),
+          tự cài đặt Dijkstra (Binary Min-Heap \(\mathcal{O}((|V|+|E|)\log|V|)\) và mảng tuyến tính \(\mathcal{O}(|V|^2)\)), dựng đồ thị thời gian song song, giải bài toán kết hợp tại \(\alpha = 0{,}7\) và \(\alpha = 0{,}5\),
+          phân tích độ nhạy trên tập mốc \(\alpha \in \{0;\; 0{,}3;\; 0{,}5;\; 0{,}7;\; 1{,}0\}\), chứng minh sai lệch chuẩn hóa Min–Max và giải đáp đủ năm câu hỏi vấn đáp trong đề.
+        </p>
+      </section>
+
+      <section id="sec1">
+        <h2>1 Bối cảnh thực tế và mô hình hóa bài toán</h2>
+        <p>
+          Mạng lưới giao thông được biểu diễn bằng đơn đồ thị vô hướng có trọng số \(G = (V, E)\). Trên mỗi cạnh \((u, v) \in E\) có chiều dài \(d_{uv}\) (km), vận tốc trung bình \(v_{uv}\) (km/h), hệ số địa hình \(\gamma_{uv} \ge 1\) và phí cầu đường \(b_{\text{BOT}}(u, v) \ge 0\). Với định mức tiêu hao \(q\) (lít/100 km), đơn giá nhiên liệu \(p_{\text{fuel}}\) (VNĐ/lít) và hệ số tải trọng \(k_{\text{veh}}\), các hàm trọng số được xác định bằng hệ công thức:
+        </p>
+        <div class="formula">
+          \[
+          \begin{aligned}
+          t(u, v) &= \frac{d_{uv}}{v_{uv}} \times 60 \quad \text{(phút)} \\[4pt]
+          c_{\text{fuel}}(u, v) &= d_{uv} \cdot \frac{q}{100} \cdot p_{\text{fuel}} \cdot \gamma_{uv} \quad \text{(VNĐ)} \\[4pt]
+          w_{\text{cost}}(u, v) &= c_{\text{fuel}}(u, v) + k_{\text{veh}} \cdot b_{\text{BOT}}(u, v) \quad \text{(VNĐ)} \\[4pt]
+          w_{\alpha}(u, v) &= \alpha \cdot \frac{w_{\text{cost}}(u, v)}{C_{\text{ref}}} + (1 - \alpha) \cdot \frac{t(u, v)}{T_{\text{ref}}}, \qquad \alpha \in [0, 1]
+          \end{aligned}
+          \]
+        </div>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:4px;">
+          Trong đó \(C_{\text{ref}} = \min_{P \in \mathcal{P}_{st}} C(P) > 0\) là chi phí của lộ trình rẻ nhất và \(T_{\text{ref}} = \min_{P \in \mathcal{P}_{st}} T(P) > 0\) là thời gian của lộ trình nhanh nhất giữa cặp đỉnh \((s, t)\), bảo toàn tính cộng tuyến tính dọc theo mọi lộ trình \(P\).
+        </p>
+        <div class="tbl-cap">Bảng 1. Đối chiếu năm bước thực hiện theo Đề tài 11</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Bước trong đề</th><th>Input</th><th>Output đạt được trong bài làm</th></tr></thead><tbody><tr><td>1. Xây dựng đồ thị trọng số chi phí quy đổi</td><td>Dữ liệu các đoạn đường kèm \(d_{uv}\), định mức nhiên liệu \(q\) và phí \(b_{\text{BOT}}(u, v)\).</td><td>Đồ thị \(|V|=24\) đỉnh, \(|E|=36\) cạnh trọng số \(w_{\text{cost}}(u,v) > 0\) nhất quán đơn vị VNĐ.</td></tr><tr><td>2. Cài đặt Dijkstra tìm lộ trình chi phí thấp nhất</td><td>Đồ thị chi phí \(G\), điểm xuất phát \(s\), điểm đích \(t\).</td><td>Lộ trình tối ưu \(P^*\), tổng chi phí \(\min C(P)\) và danh sách các trạm BOT đi qua.</td></tr><tr><td>3. Xây dựng đồ thị thời gian song song</td><td>Cùng tập đỉnh và cạnh, trọng số là thời gian \(t(u, v)\) (phút).</td><td>Tìm lộ trình nhanh nhất \(\min T(P)\) để so sánh đánh đổi với lộ trình rẻ nhất và ngắn nhất.</td></tr><tr><td>4. Bài toán đa tiêu chí trọng số kết hợp</td><td>Hệ số ưu tiên \(\alpha \in [0, 1]\) (mẫu đề bài \(\alpha = 0{,}7\)).</td><td>Trọng số chuẩn hóa \(w_{\alpha}(e) = \alpha \frac{C(e)}{C_{\text{ref}}} + (1-\alpha)\frac{T(e)}{T_{\text{ref}}}\) tìm lộ trình cân bằng.</td></tr><tr><td>5. Báo cáo phân tích độ nhạy theo \(\alpha\)</td><td>Quét năm mốc \(\alpha \in \{0;\; 0{,}3;\; 0{,}5;\; 0{,}7;\; 1{,}0\}\) và tìm ngưỡng gãy.</td><td>Đồ thị bậc thang và nghiệm chính xác \(\alpha^*\) (\(\text{CL} \to \text{DL}: \alpha_1^* \approx 0{,}4769,\; \alpha_2^* \approx 0{,}5947\)).</td></tr></tbody></table></div>
+        <div class="tbl-cap">Bảng 2. Đối chiếu chuẩn đầu ra CLO1–CLO3 và Rubric A5.4</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Tiêu chí</th><th>Yêu cầu học phần</th><th>Minh chứng trong báo cáo</th></tr></thead><tbody><tr><td>CLO1: Mô hình hóa đồ thị</td><td>Biểu diễn mạng lưới \(24\) đỉnh, \(36\) cạnh, \(10\) BOT với công thức quy đổi nhất quán VNĐ.</td><td>Trình bày ở Mục 1.2, Mục 3.2–3.3 và bộ tệp <code>data/main_southeast_24v_36e.*</code>.</td></tr><tr><td>CLO2: Cài đặt thuật toán</td><td>Tự cài đặt Dijkstra (\(\mathcal{O}((|V|+|E|)\log|V|)\) &amp; \(\mathcal{O}(|V|^2)\)), không dùng hàm thư viện trong lõi.</td><td>Cài đặt trong <code>src/dijkstra.py</code>; đối chiếu Bellman–Ford và NetworkX đạt 8/8 unit test.</td></tr><tr><td>CLO3: Đa tiêu chí &amp; Độ nhạy</td><td>Chuẩn hóa chia tham chiếu không thiên lệch theo số cạnh \(|P|\) và phân tích ngưỡng \(\alpha^*\).</td><td>Chứng minh sai lệch \(11\) cạnh của Min–Max và tìm đúng \(\alpha^*\) bằng Dichotomic Search.</td></tr><tr><td>Rubric A5.4: Vấn đáp &amp; Trình bày</td><td>Giải đáp đủ câu hỏi lý thuyết (văn bản + Infographic), so sánh ưu nhược điểm và demo.</td><td>Trình bày ở Chương 4, Chương 5 kèm 7 biểu đồ 300 DPI và ứng dụng Web Demo tương tác.</td></tr></tbody></table></div>
+      </section>
+
+      <section id="sec2">
+        <h2>2 Thiết kế thuật toán Dijkstra và kiểm chứng hai ví dụ mẫu</h2>
+        <div class="formula">
+          \[
+          d[s] = 0,\quad d[v] = +\infty\; (\forall v \ne s); \qquad \text{Relax}(u, v):\; d[u] + w(u, v) < d[v] \implies \begin{cases} d[v] \leftarrow d[u] + w(u, v) \\ \text{parent}[v] \leftarrow u \end{cases}
+          \]
+        </div>
+        <figure><img src="./output/figures/fig1_infographic_verification.png" alt="Kiểm chứng 2 ví dụ" onclick="openLb(this.src)"/><figcaption>Hình 1. Kiểm chứng kết quả Dijkstra trên Ví dụ 1 (\(140\text{k}\)) và Ví dụ 2 (\(280\text{k}\)).</figcaption></figure>
+        <div class="tbl-cap">Bảng 6. Bảng chạy tay từng bước Dijkstra trên Ví dụ 1 (\(A \to F\))</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Bước</th><th>Chọn \(u\)</th><th>\(d[u]\)</th><th>Thao tác Relax</th><th>\(d[A]\)</th><th>\(d[B]\)</th><th>\(d[C]\)</th><th>\(d[D]\)</th><th>\(d[F]\)</th></tr></thead><tbody><tr><td>1</td><td>A</td><td>0k</td><td>B:80k(✓); C:50k(✓)</td><td>0k(-)</td><td>80k(A)</td><td>50k(A)</td><td>\(\infty\)</td><td>\(\infty\)</td></tr><tr><td>2</td><td>C</td><td>50k</td><td>B:80k(×); D:110k(✓); F:140k(✓)</td><td>0k(-)</td><td>80k(A)</td><td>50k(A)</td><td>110k(C)</td><td>140k(C)</td></tr><tr><td>3</td><td>B</td><td>80k</td><td>D:150k(×)</td><td>0k(-)</td><td>80k(A)</td><td>50k(A)</td><td>110k(C)</td><td>140k(C)</td></tr><tr><td>4</td><td>D</td><td>110k</td><td>F:220k(×)</td><td>0k(-)</td><td>80k(A)</td><td>50k(A)</td><td>110k(C)</td><td>140k(C)</td></tr><tr><td>5</td><td>F</td><td>140k</td><td>Đích</td><td>0k(-)</td><td>80k(A)</td><td>50k(A)</td><td>110k(C)</td><td>140k(C)</td></tr></tbody></table></div>
+        <figure><img src="./output/figures/fig7_dijkstra_step_trace.png" alt="Minh họa từng bước Dijkstra" onclick="openLb(this.src)"/><figcaption>Hình 2. Bốn bước rút đỉnh khỏi Min-Heap và cập nhật nhãn \(d[v]\) trên Ví dụ 1.</figcaption></figure>
+        <div class="tbl-cap">Bảng 7. Bảng chạy tay từng bước Dijkstra trên Ví dụ 2 (\(\text{TP.HCM} \to \text{Bảo Lộc}\))</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Bước</th><th>Chọn \(u\)</th><th>\(d[u]\)</th><th>Thao tác Relax</th><th>HCM</th><th>LT</th><th>BH</th><th>DG</th><th>BL</th></tr></thead><tbody><tr><td>1</td><td>HCM</td><td>0k</td><td>BOT_LT:50k(✓); BH_QL1A:60k(✓)</td><td>0k(-)</td><td>50k(HCM)</td><td>60k(HCM)</td><td>\(\infty\)</td><td>\(\infty\)</td></tr><tr><td>2</td><td>BOT_LT</td><td>50k</td><td>BOT_DG:170k(✓)</td><td>0k(-)</td><td>50k(HCM)</td><td>60k(HCM)</td><td>170k(BOT_LT)</td><td>\(\infty\)</td></tr><tr><td>3</td><td>BH_QL1A</td><td>60k</td><td>BL:280k(✓)</td><td>0k(-)</td><td>50k(HCM)</td><td>60k(HCM)</td><td>170k(BOT_LT)</td><td>280k(BH_QL1A)</td></tr><tr><td>4</td><td>BOT_DG</td><td>170k</td><td>BL:350k(×)</td><td>0k(-)</td><td>50k(HCM)</td><td>60k(HCM)</td><td>170k(BOT_LT)</td><td>280k(BH_QL1A)</td></tr><tr><td>5</td><td>BL</td><td>280k</td><td>Đích</td><td>0k(-)</td><td>50k(HCM)</td><td>60k(HCM)</td><td>170k(BOT_LT)</td><td>280k(BH_QL1A)</td></tr></tbody></table></div>
+      </section>
+
+      <section id="sec3">
+        <h2>3 Dữ liệu thực nghiệm mạng lưới 24 đỉnh, 36 cạnh và 10 trạm BOT</h2>
+        <figure><img src="./output/figures/fig2_network_map.png" alt="Bản đồ mạng lưới 24 đỉnh" onclick="openLb(this.src)"/><figcaption>Hình 3. Bản đồ mạng lưới \(|V| = 24\) đỉnh, \(|E| = 36\) cạnh và \(10\) trạm thu phí BOT.</figcaption></figure>
+        <div class="tbl-cap">Bảng 8. Danh sách đầy đủ 24 đỉnh nút giao và thành phố</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Mã đỉnh</th><th>Tên địa điểm / Nút giao</th><th>Tỉnh / Vùng</th><th>Phân loại</th><th>Tọa độ \((x, y)\)</th></tr></thead><tbody><tr><td>CL</td><td>Cảng Cát Lái</td><td>TP.HCM</td><td>Cảng hàng hóa</td><td>(8, 22)</td></tr><tr><td>AP</td><td>Nút giao An Phú</td><td>TP.HCM</td><td>Nút giao trọng điểm</td><td>(13, 38)</td></tr><tr><td>TD</td><td>Ngã tư Thủ Đức</td><td>TP.HCM</td><td>Nút giao trọng điểm</td><td>(15, 54)</td></tr><tr><td>DA</td><td>TP. Dĩ An</td><td>Bình Dương</td><td>Đô thị / Trung tâm</td><td>(11, 69)</td></tr><tr><td>TDM</td><td>Thủ Dầu Một</td><td>Bình Dương</td><td>Đô thị / Trung tâm</td><td>(8, 84)</td></tr><tr><td>CT</td><td>Chơn Thành</td><td>Bình Phước</td><td>Nút giao trọng điểm</td><td>(24, 94)</td></tr><tr><td>DX</td><td>TP. Đồng Xoài</td><td>Bình Phước</td><td>Đô thị / Trung tâm</td><td>(43, 94)</td></tr><tr><td>BH</td><td>TP. Biên Hòa</td><td>Đồng Nai</td><td>Đầu mối giao thông</td><td>(29, 58)</td></tr><tr><td>TB</td><td>Trảng Bom</td><td>Đồng Nai</td><td>Đô thị / Trung tâm</td><td>(43, 58)</td></tr><tr><td>NT</td><td>Nhơn Trạch</td><td>Đồng Nai</td><td>Đầu mối giao thông</td><td>(21, 14)</td></tr><tr><td>LT</td><td>Long Thành</td><td>Đồng Nai</td><td>Nút giao trọng điểm</td><td>(33, 31)</td></tr><tr><td>PM</td><td>Cảng Phú Mỹ</td><td>BR-VT</td><td>Cảng hàng hóa</td><td>(34, 13)</td></tr><tr><td>BR</td><td>TP. Bà Rịa</td><td>BR-VT</td><td>Đô thị / Trung tâm</td><td>(48, 11)</td></tr><tr><td>VT</td><td>TP. Vũng Tàu</td><td>BR-VT</td><td>Đô thị / Trung tâm</td><td>(61, 6)</td></tr><tr><td>DG</td><td>Nút giao Dầu Giây</td><td>Đồng Nai</td><td>Nút giao trọng điểm</td><td>(57, 51)</td></tr><tr><td>LK</td><td>TP. Long Khánh</td><td>Đồng Nai</td><td>Đô thị / Trung tâm</td><td>(66, 39)</td></tr><tr><td>XL</td><td>Xuân Lộc</td><td>Đồng Nai</td><td>Đô thị / Trung tâm</td><td>(77, 36)</td></tr><tr><td>HT</td><td>Hàm Tân</td><td>Bình Thuận</td><td>Nút giao trọng điểm</td><td>(75, 18)</td></tr><tr><td>PT</td><td>TP. Phan Thiết</td><td>Bình Thuận</td><td>Đô thị / Trung tâm</td><td>(93, 26)</td></tr><tr><td>DQ</td><td>Định Quán</td><td>Đồng Nai</td><td>Đô thị / Trung tâm</td><td>(59, 71)</td></tr><tr><td>TP</td><td>Tân Phú</td><td>Đồng Nai</td><td>Đô thị / Trung tâm</td><td>(70, 79)</td></tr><tr><td>BL</td><td>TP. Bảo Lộc</td><td>Lâm Đồng</td><td>Đô thị / Trung tâm</td><td>(81, 82)</td></tr><tr><td>DIL</td><td>Di Linh</td><td>Lâm Đồng</td><td>Đô thị / Trung tâm</td><td>(89, 67)</td></tr><tr><td>DL</td><td>TP. Đà Lạt</td><td>Lâm Đồng</td><td>Đô thị / Trung tâm</td><td>(95, 93)</td></tr></tbody></table></div>
+        <div class="tbl-cap">Bảng 9. Danh sách đầy đủ 36 đoạn đường bộ và trọng số quy đổi (xe 15 tấn)</div>
+        <div class="tbl-wrap"><table><thead><tr><th>STT</th><th>Đoạn</th><th>Tuyến đường (Cấp)</th><th>Dài</th><th>V.tốc</th><th>Nhiên liệu</th><th>Trạm &amp; Phí BOT</th><th>Tổng cạnh (TG)</th></tr></thead><tbody><tr><td>1</td><td>CL-AP</td><td>Đường Đồng Văn Cống – Mai Chí Thọ (Quốc lộ)</td><td>10 km</td><td>42</td><td>48.000 đ</td><td>Miễn phí (0 đ)</td><td>48.000 đ (14.3p)</td></tr><tr><td>2</td><td>CL-NT</td><td>Phà Cát Lái – ĐT769 (Tỉnh lộ)</td><td>16 km</td><td>34</td><td>76.800 đ</td><td>Miễn phí (0 đ)</td><td>76.800 đ (28.2p)</td></tr><tr><td>3</td><td>AP-TD</td><td>Xa lộ Hà Nội (An Phú – Thủ Đức) (Quốc lộ)</td><td>11 km</td><td>45</td><td>52.800 đ</td><td>Miễn phí (0 đ)</td><td>52.800 đ (14.7p)</td></tr><tr><td>4</td><td>TD-DA</td><td>QL1K (Thủ Đức – Dĩ An) (Quốc lộ)</td><td>9 km</td><td>48</td><td>43.200 đ</td><td>Miễn phí (0 đ)</td><td>43.200 đ (11.2p)</td></tr><tr><td>5</td><td>TD-BH</td><td>QL1A (Thủ Đức – Biên Hòa) (Quốc lộ)</td><td>18 km</td><td>46</td><td>86.400 đ</td><td>BOT Cầu Đồng Nai (45.000 đ)</td><td>131.400 đ (23.5p)</td></tr><tr><td>6</td><td>DA-BH</td><td>Đường Mỹ Phước – Tân Vạn (Dĩ An – Biên Hòa) (Tỉnh lộ)</td><td>14 km</td><td>52</td><td>67.200 đ</td><td>Miễn phí (0 đ)</td><td>67.200 đ (16.2p)</td></tr><tr><td>7</td><td>DA-TDM</td><td>QL13 (Dĩ An – Thủ Dầu Một) (Quốc lộ)</td><td>17 km</td><td>48</td><td>81.600 đ</td><td>BOT QL13 (Lái Thiêu) (35.000 đ)</td><td>116.600 đ (21.2p)</td></tr><tr><td>8</td><td>TDM-CT</td><td>QL13 (Thủ Dầu Một – Chơn Thành) (Quốc lộ)</td><td>48 km</td><td>65</td><td>230.400 đ</td><td>BOT Bàu Bàng (40.000 đ)</td><td>270.400 đ (44.3p)</td></tr><tr><td>9</td><td>CT-DX</td><td>QL14 (Chơn Thành – Đồng Xoài) (Quốc lộ)</td><td>32 km</td><td>68</td><td>153.600 đ</td><td>Miễn phí (0 đ)</td><td>153.600 đ (28.2p)</td></tr><tr><td>10</td><td>BH-DX</td><td>ĐT768 – ĐT741 (Biên Hòa – Đồng Xoài) (Tỉnh lộ)</td><td>64 km</td><td>56</td><td>313.344 đ</td><td>Miễn phí (0 đ)</td><td>313.344 đ (68.6p)</td></tr><tr><td>11</td><td>AP-LT</td><td>Cao tốc TP.HCM – Long Thành (Cao tốc)</td><td>27 km</td><td>100</td><td>129.600 đ</td><td>BOT Long Phước (125.000 đ)</td><td>254.600 đ (16.2p)</td></tr><tr><td>12</td><td>LT-DG</td><td>Cao tốc Long Thành – Dầu Giây (Cao tốc)</td><td>28 km</td><td>105</td><td>134.400 đ</td><td>BOT Dầu Giây (CT01) (135.000 đ)</td><td>269.400 đ (16.0p)</td></tr><tr><td>13</td><td>NT-LT</td><td>ĐT769 – HL19 (Nhơn Trạch – Long Thành) (Tỉnh lộ)</td><td>18 km</td><td>48</td><td>86.400 đ</td><td>Miễn phí (0 đ)</td><td>86.400 đ (22.5p)</td></tr><tr><td>14</td><td>BH-LT</td><td>QL51 (Biên Hòa – Long Thành) (Quốc lộ)</td><td>22 km</td><td>54</td><td>105.600 đ</td><td>Miễn phí (0 đ)</td><td>105.600 đ (24.4p)</td></tr><tr><td>15</td><td>BH-TB</td><td>QL1A (Biên Hòa – Trảng Bom) (Quốc lộ)</td><td>19 km</td><td>52</td><td>91.200 đ</td><td>Miễn phí (0 đ)</td><td>91.200 đ (21.9p)</td></tr><tr><td>16</td><td>TB-DG</td><td>QL1A (Trảng Bom – Dầu Giây) (Quốc lộ)</td><td>21 km</td><td>56</td><td>100.800 đ</td><td>BOT Trảng Bom (QL1A) (45.000 đ)</td><td>145.800 đ (22.5p)</td></tr><tr><td>17</td><td>LT-TB</td><td>ĐT769 (Long Thành – Trảng Bom) (Tỉnh lộ)</td><td>24 km</td><td>46</td><td>115.200 đ</td><td>Miễn phí (0 đ)</td><td>115.200 đ (31.3p)</td></tr><tr><td>18</td><td>NT-PM</td><td>Đường Liên Cảng Cái Mép – Phước An (Tỉnh lộ)</td><td>22 km</td><td>55</td><td>105.600 đ</td><td>Miễn phí (0 đ)</td><td>105.600 đ (24.0p)</td></tr><tr><td>19</td><td>LT-PM</td><td>Cao tốc Biên Hòa – Vũng Tàu (đoạn LT–PM) (Cao tốc)</td><td>23 km</td><td>95</td><td>110.400 đ</td><td>BOT Phú Mỹ (CT) (80.000 đ)</td><td>190.400 đ (14.5p)</td></tr><tr><td>20</td><td>PM-BR</td><td>QL51 (Phú Mỹ – Bà Rịa) (Quốc lộ)</td><td>21 km</td><td>56</td><td>100.800 đ</td><td>Miễn phí (0 đ)</td><td>100.800 đ (22.5p)</td></tr><tr><td>21</td><td>BR-VT</td><td>QL51B (Bà Rịa – Vũng Tàu) (Quốc lộ)</td><td>20 km</td><td>58</td><td>96.000 đ</td><td>Miễn phí (0 đ)</td><td>96.000 đ (20.7p)</td></tr><tr><td>22</td><td>LT-BR</td><td>ĐT765 – Ngãi Giao (Long Thành – Bà Rịa) (Tỉnh lộ)</td><td>42 km</td><td>50</td><td>205.632 đ</td><td>Miễn phí (0 đ)</td><td>205.632 đ (50.4p)</td></tr><tr><td>23</td><td>BR-HT</td><td>QL55 ven biển (Bà Rịa – Hàm Tân) (Quốc lộ)</td><td>64 km</td><td>54</td><td>316.416 đ</td><td>Miễn phí (0 đ)</td><td>316.416 đ (71.1p)</td></tr><tr><td>24</td><td>DG-LK</td><td>QL1A (Dầu Giây – Long Khánh) (Quốc lộ)</td><td>18 km</td><td>55</td><td>86.400 đ</td><td>Miễn phí (0 đ)</td><td>86.400 đ (19.6p)</td></tr><tr><td>25</td><td>DG-PT</td><td>Cao tốc Dầu Giây – Phan Thiết (CT01) (Cao tốc)</td><td>98 km</td><td>108</td><td>470.400 đ</td><td>BOT Cao tốc DG–PT (145.000 đ)</td><td>615.400 đ (54.4p)</td></tr><tr><td>26</td><td>LK-XL</td><td>QL1A (Long Khánh – Xuân Lộc) (Quốc lộ)</td><td>26 km</td><td>54</td><td>124.800 đ</td><td>Miễn phí (0 đ)</td><td>124.800 đ (28.9p)</td></tr><tr><td>27</td><td>XL-HT</td><td>ĐT766 – QL55 (Xuân Lộc – Hàm Tân) (Tỉnh lộ)</td><td>34 km</td><td>48</td><td>169.728 đ</td><td>Miễn phí (0 đ)</td><td>169.728 đ (42.5p)</td></tr><tr><td>28</td><td>XL-PT</td><td>QL1A (Xuân Lộc – Phan Thiết) (Quốc lộ)</td><td>66 km</td><td>58</td><td>316.800 đ</td><td>Miễn phí (0 đ)</td><td>316.800 đ (68.3p)</td></tr><tr><td>29</td><td>HT-PT</td><td>QL55 – ĐT719 (Hàm Tân – Phan Thiết) (Tỉnh lộ)</td><td>46 km</td><td>52</td><td>225.216 đ</td><td>Miễn phí (0 đ)</td><td>225.216 đ (53.1p)</td></tr><tr><td>30</td><td>DG-DQ</td><td>QL20 (Dầu Giây – Định Quán) (Quốc lộ)</td><td>34 km</td><td>62</td><td>166.464 đ</td><td>Miễn phí (0 đ)</td><td>166.464 đ (32.9p)</td></tr><tr><td>31</td><td>BH-DQ</td><td>ĐT768 – ĐT762 (Biên Hòa – Trị An – Định Quán) (Tỉnh lộ)</td><td>58 km</td><td>52</td><td>286.752 đ</td><td>Miễn phí (0 đ)</td><td>286.752 đ (66.9p)</td></tr><tr><td>32</td><td>DQ-TP</td><td>QL20 (Định Quán – Tân Phú) (Quốc lộ)</td><td>22 km</td><td>62</td><td>107.712 đ</td><td>BOT Định Quán (QL20) (45.000 đ)</td><td>152.712 đ (21.3p)</td></tr><tr><td>33</td><td>TP-BL</td><td>QL20 – Đèo Bảo Lộc (Tân Phú – Bảo Lộc) (Quốc lộ)</td><td>54 km</td><td>46</td><td>305.856 đ</td><td>Miễn phí (0 đ)</td><td>305.856 đ (70.4p)</td></tr><tr><td>34</td><td>DX-BL</td><td>ĐT741 – Đạ Tẻh – Đèo B40 (Đồng Xoài – Bảo Lộc) (Tỉnh lộ)</td><td>112 km</td><td>52</td><td>602.112 đ</td><td>Miễn phí (0 đ)</td><td>602.112 đ (129.2p)</td></tr><tr><td>35</td><td>BL-DIL</td><td>QL20 (Bảo Lộc – Di Linh) (Quốc lộ)</td><td>36 km</td><td>60</td><td>183.168 đ</td><td>Miễn phí (0 đ)</td><td>183.168 đ (36.0p)</td></tr><tr><td>36</td><td>DIL-DL</td><td>Cao tốc Liên Khương – Prenn (Di Linh – Đà Lạt) (Cao tốc)</td><td>72 km</td><td>88</td><td>373.248 đ</td><td>BOT Liên Khương – Prenn (95.000 đ)</td><td>468.248 đ (49.1p)</td></tr></tbody></table></div>
+        <div class="tbl-cap">Bảng 10. Tổng hợp riêng 10 trạm thu phí BOT trong mạng lưới</div>
+        <div class="tbl-wrap"><table><thead><tr><th>STT</th><th>Tên trạm BOT</th><th>Đoạn</th><th>Tuyến đường</th><th>Dài</th><th>V.tốc</th><th>Phí BOT</th><th>Nhiên liệu</th><th>Tổng cạnh</th></tr></thead><tbody><tr><td>1</td><td>BOT Cầu Đồng Nai</td><td>TD-BH</td><td>QL1A (Thủ Đức – Biên Hòa)</td><td>18 km</td><td>46 km/h</td><td>45.000 đ</td><td>86.400 đ</td><td>131.400 đ</td></tr><tr><td>2</td><td>BOT QL13 (Lái Thiêu)</td><td>DA-TDM</td><td>QL13 (Dĩ An – Thủ Dầu Một)</td><td>17 km</td><td>48 km/h</td><td>35.000 đ</td><td>81.600 đ</td><td>116.600 đ</td></tr><tr><td>3</td><td>BOT Bàu Bàng</td><td>TDM-CT</td><td>QL13 (Thủ Dầu Một – Chơn Thành)</td><td>48 km</td><td>65 km/h</td><td>40.000 đ</td><td>230.400 đ</td><td>270.400 đ</td></tr><tr><td>4</td><td>BOT Long Phước</td><td>AP-LT</td><td>Cao tốc TP.HCM – Long Thành</td><td>27 km</td><td>100 km/h</td><td>125.000 đ</td><td>129.600 đ</td><td>254.600 đ</td></tr><tr><td>5</td><td>BOT Dầu Giây (CT01)</td><td>LT-DG</td><td>Cao tốc Long Thành – Dầu Giây</td><td>28 km</td><td>105 km/h</td><td>135.000 đ</td><td>134.400 đ</td><td>269.400 đ</td></tr><tr><td>6</td><td>BOT Trảng Bom (QL1A)</td><td>TB-DG</td><td>QL1A (Trảng Bom – Dầu Giây)</td><td>21 km</td><td>56 km/h</td><td>45.000 đ</td><td>100.800 đ</td><td>145.800 đ</td></tr><tr><td>7</td><td>BOT Phú Mỹ (CT)</td><td>LT-PM</td><td>Cao tốc Biên Hòa – Vũng Tàu (đoạn LT–PM)</td><td>23 km</td><td>95 km/h</td><td>80.000 đ</td><td>110.400 đ</td><td>190.400 đ</td></tr><tr><td>8</td><td>BOT Cao tốc DG–PT</td><td>DG-PT</td><td>Cao tốc Dầu Giây – Phan Thiết (CT01)</td><td>98 km</td><td>108 km/h</td><td>145.000 đ</td><td>470.400 đ</td><td>615.400 đ</td></tr><tr><td>9</td><td>BOT Định Quán (QL20)</td><td>DQ-TP</td><td>QL20 (Định Quán – Tân Phú)</td><td>22 km</td><td>62 km/h</td><td>45.000 đ</td><td>107.712 đ</td><td>152.712 đ</td></tr><tr><td>10</td><td>BOT Liên Khương – Prenn</td><td>DIL-DL</td><td>Cao tốc Liên Khương – Prenn (Di Linh – Đà Lạt)</td><td>72 km</td><td>88 km/h</td><td>95.000 đ</td><td>373.248 đ</td><td>468.248 đ</td></tr></tbody></table></div>
+      </section>
+
+      <section id="sec4">
+        <h2>4 Kết quả tìm lộ trình rẻ nhất và so sánh đa tiêu chí</h2>
+        <div class="tbl-cap">Bảng 12. Bóc tách từng chặng và danh sách trạm BOT của lộ trình rẻ nhất (\(\text{CL} \to \text{DL}\) và \(\text{CL} \to \text{PT}\))</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Tuyến</th><th>Chặng</th><th>Tên đoạn đường</th><th>Dài / TG</th><th>Nhiên liệu</th><th>Phí BOT</th><th>Tổng chặng</th></tr></thead><tbody><tr><td>CL → DL</td><td>CL → AP</td><td>Đường Đồng Văn Cống – Mai Chí Thọ</td><td>10 km / 14.3p</td><td>48.000 đ</td><td>0 đ</td><td>48.000 đ</td></tr><tr><td>CL → DL</td><td>AP → TD</td><td>Xa lộ Hà Nội (An Phú – Thủ Đức)</td><td>11 km / 14.7p</td><td>52.800 đ</td><td>0 đ</td><td>52.800 đ</td></tr><tr><td>CL → DL</td><td>TD → DA</td><td>QL1K (Thủ Đức – Dĩ An)</td><td>9 km / 11.2p</td><td>43.200 đ</td><td>0 đ</td><td>43.200 đ</td></tr><tr><td>CL → DL</td><td>DA → BH</td><td>Đường Mỹ Phước – Tân Vạn (Dĩ An – Biên Hòa)</td><td>14 km / 16.2p</td><td>67.200 đ</td><td>0 đ</td><td>67.200 đ</td></tr><tr><td>CL → DL</td><td>BH → DQ</td><td>ĐT768 – ĐT762 (Biên Hòa – Trị An – Định Quán)</td><td>58 km / 66.9p</td><td>286.752 đ</td><td>0 đ</td><td>286.752 đ</td></tr><tr><td>CL → DL</td><td>DQ → TP</td><td>QL20 (Định Quán – Tân Phú)</td><td>22 km / 21.3p</td><td>107.712 đ</td><td>BOT Định Quán (QL20) (45.000 đ)</td><td>152.712 đ</td></tr><tr><td>CL → DL</td><td>TP → BL</td><td>QL20 – Đèo Bảo Lộc (Tân Phú – Bảo Lộc)</td><td>54 km / 70.4p</td><td>305.856 đ</td><td>0 đ</td><td>305.856 đ</td></tr><tr><td>CL → DL</td><td>BL → DIL</td><td>QL20 (Bảo Lộc – Di Linh)</td><td>36 km / 36.0p</td><td>183.168 đ</td><td>0 đ</td><td>183.168 đ</td></tr><tr><td>CL → DL</td><td>DIL → DL</td><td>Cao tốc Liên Khương – Prenn (Di Linh – Đà Lạt)</td><td>72 km / 49.1p</td><td>373.248 đ</td><td>BOT Liên Khương – Prenn (95.000 đ)</td><td>468.248 đ</td></tr><tr><td>CL → PT</td><td>CL → NT</td><td>Phà Cát Lái – ĐT769</td><td>16 km / 28.2p</td><td>76.800 đ</td><td>0 đ</td><td>76.800 đ</td></tr><tr><td>CL → PT</td><td>NT → PM</td><td>Đường Liên Cảng Cái Mép – Phước An</td><td>22 km / 24.0p</td><td>105.600 đ</td><td>0 đ</td><td>105.600 đ</td></tr><tr><td>CL → PT</td><td>PM → BR</td><td>QL51 (Phú Mỹ – Bà Rịa)</td><td>21 km / 22.5p</td><td>100.800 đ</td><td>0 đ</td><td>100.800 đ</td></tr><tr><td>CL → PT</td><td>BR → HT</td><td>QL55 ven biển (Bà Rịa – Hàm Tân)</td><td>64 km / 71.1p</td><td>316.416 đ</td><td>0 đ</td><td>316.416 đ</td></tr><tr><td>CL → PT</td><td>HT → PT</td><td>QL55 – ĐT719 (Hàm Tân – Phan Thiết)</td><td>46 km / 53.1p</td><td>225.216 đ</td><td>0 đ</td><td>225.216 đ</td></tr></tbody></table></div>
+        <div class="tbl-cap">Bảng 13. So sánh ba tiêu chí trên bốn hành lang chính</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Tuyến</th><th>Tiêu chí</th><th>Lộ trình</th><th>Dài</th><th>Thời gian</th><th>BOT</th><th>Nhiên liệu</th><th>Phí BOT</th><th>Tổng chi phí</th></tr></thead><tbody><tr><td>CL → DL</td><td>Rẻ nhất (Nhiên liệu + BOT)</td><td>CL → AP → TD → DA → BH → DQ → TP → BL → DIL → DL</td><td>286 km</td><td>300.1 p</td><td>2</td><td>1.467.936 đ</td><td>140.000 đ</td><td>1.607.936 đ</td></tr><tr><td>CL → DL</td><td>Nhanh nhất (Thời gian)</td><td>CL → AP → LT → DG → DQ → TP → BL → DIL → DL</td><td>283 km</td><td>256.2 p</td><td>4</td><td>1.448.448 đ</td><td>400.000 đ</td><td>1.848.448 đ</td></tr><tr><td>CL → DL</td><td>Ngắn nhất (Khoảng cách km)</td><td>CL → NT → LT → DG → DQ → TP → BL → DIL → DL</td><td>280 km</td><td>276.5 p</td><td>3</td><td>1.434.048 đ</td><td>275.000 đ</td><td>1.709.048 đ</td></tr><tr><td>CL → PT</td><td>Rẻ nhất (Nhiên liệu + BOT)</td><td>CL → NT → PM → BR → HT → PT</td><td>169 km</td><td>198.9 p</td><td>0</td><td>824.832 đ</td><td>0 đ</td><td>824.832 đ</td></tr><tr><td>CL → PT</td><td>Nhanh nhất (Thời gian)</td><td>CL → AP → LT → DG → PT</td><td>163 km</td><td>100.9 p</td><td>3</td><td>782.400 đ</td><td>405.000 đ</td><td>1.187.400 đ</td></tr><tr><td>CL → PT</td><td>Ngắn nhất (Khoảng cách km)</td><td>CL → NT → LT → DG → PT</td><td>160 km</td><td>121.2 p</td><td>2</td><td>768.000 đ</td><td>280.000 đ</td><td>1.048.000 đ</td></tr><tr><td>CL → VT</td><td>Rẻ nhất (Nhiên liệu + BOT)</td><td>CL → NT → PM → BR → VT</td><td>79 km</td><td>95.4 p</td><td>0</td><td>379.200 đ</td><td>0 đ</td><td>379.200 đ</td></tr><tr><td>CL → VT</td><td>Nhanh nhất (Thời gian)</td><td>CL → AP → LT → PM → BR → VT</td><td>101 km</td><td>88.2 p</td><td>2</td><td>484.800 đ</td><td>205.000 đ</td><td>689.800 đ</td></tr><tr><td>CL → VT</td><td>Ngắn nhất (Khoảng cách km)</td><td>CL → NT → PM → BR → VT</td><td>79 km</td><td>95.4 p</td><td>0</td><td>379.200 đ</td><td>0 đ</td><td>379.200 đ</td></tr><tr><td>CL → DX</td><td>Rẻ nhất (Nhiên liệu + BOT)</td><td>CL → AP → TD → DA → BH → DX</td><td>108 km</td><td>124.9 p</td><td>0</td><td>524.544 đ</td><td>0 đ</td><td>524.544 đ</td></tr><tr><td>CL → DX</td><td>Nhanh nhất (Thời gian)</td><td>CL → AP → TD → BH → DX</td><td>103 km</td><td>121.0 p</td><td>1</td><td>500.544 đ</td><td>45.000 đ</td><td>545.544 đ</td></tr><tr><td>CL → DX</td><td>Ngắn nhất (Khoảng cách km)</td><td>CL → AP → TD → BH → DX</td><td>103 km</td><td>121.0 p</td><td>1</td><td>500.544 đ</td><td>45.000 đ</td><td>545.544 đ</td></tr></tbody></table></div>
+        <figure><img src="./output/figures/fig3_route_comparison.png" alt="So sánh 3 lộ trình" onclick="openLb(this.src)"/><figcaption>Hình 4. So sánh ba lộ trình Nhanh nhất, Cân bằng và Rẻ nhất trên tuyến \(\text{CL} \to \text{DL}\).</figcaption></figure>
+        <div class="tbl-cap">Bảng 14. Chi tiết phương án đa tiêu chí tại hệ số đề bài \(\alpha = 0{,}7\) và \(\alpha = 0{,}5\)</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Tuyến</th><th>Hệ số \(\alpha\)</th><th>Lộ trình đề xuất</th><th>Trạm BOT phải qua</th><th>T.gian</th><th>Tổng chi phí</th><th>\(W(\alpha)\)</th></tr></thead><tbody><tr><td>CL → DL</td><td>0.7</td><td>CL → AP → TD → DA → BH → DQ → TP → BL → DIL → DL</td><td>BOT Định Quán (QL20) (45.000 đ), BOT Liên Khương – Prenn (95.000 đ)</td><td>300.1 p</td><td>1.607.936 đ</td><td>1.0514</td></tr><tr><td>CL → DL</td><td>0.5</td><td>CL → NT → LT → DG → DQ → TP → BL → DIL → DL</td><td>BOT Dầu Giây (CT01) (135.000 đ), BOT Định Quán (QL20) (45.000 đ), BOT Liên Khương – Prenn (95.000 đ)</td><td>276.5 p</td><td>1.709.048 đ</td><td>1.0710</td></tr><tr><td>CL → PT</td><td>0.7</td><td>CL → NT → LT → DG → PT</td><td>BOT Dầu Giây (CT01) (135.000 đ), BOT Cao tốc DG–PT (145.000 đ)</td><td>121.2 p</td><td>1.048.000 đ</td><td>1.2496</td></tr><tr><td>CL → PT</td><td>0.5</td><td>CL → AP → LT → DG → PT</td><td>BOT Long Phước (125.000 đ), BOT Dầu Giây (CT01) (135.000 đ), BOT Cao tốc DG–PT (145.000 đ)</td><td>100.9 p</td><td>1.187.400 đ</td><td>1.2198</td></tr></tbody></table></div>
+        <div class="tbl-cap">Bảng 15. Đánh giá ưu điểm và hạn chế của từng phương án</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Phương án</th><th>Ưu điểm</th><th>Hạn chế và trường hợp áp dụng</th></tr></thead><tbody><tr><td>Rẻ nhất (\(\alpha = 1{,}0\))</td><td>Giảm 13,0% đến 30,5% tổng chi phí chuyến đi bằng cách né các trạm BOT cao tốc đắt tiền.</td><td>Thời gian chạy lâu hơn 43,9 phút (\(\text{CL} \to \text{DL}\)) hoặc 98,0 phút (\(\text{CL} \to \text{PT}\)); qua nhiều giao lộ quốc lộ.</td></tr><tr><td>Nhanh nhất (\(\alpha = 0{,}0\))</td><td>Rút ngắn tối đa thời gian giao hàng (100,9p đi Phan Thiết; 256,2p đi Đà Lạt) nhờ cao tốc tốc độ cao.</td><td>Trả phí BOT lớn (400.000–405.000 đ/lượt cho xe 15 tấn; nhân thêm \(1{,}45\) lần với Container 40ft).</td></tr><tr><td>Cân bằng đa tiêu chí (\(\alpha = 0{,}5\) và \(\alpha = 0{,}7\))</td><td>Điều chỉnh linh hoạt giữa chi phí và thời gian theo chính sách từng đơn hàng, giữ chuẩn hóa đúng không lệch số cạnh \(|P|\).</td><td>Cần thiết lập hợp lý giá trị \(\alpha\) phù hợp hạn giao hàng và định mức nhiên liệu thực tế.</td></tr></tbody></table></div>
+        <div class="tbl-cap">Bảng 16. Ảnh hưởng của mức tiêu hao nhiên liệu và loại phương tiện (\(\text{CL} \to \text{DL}\))</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Loại xe</th><th>Định mức \(q\)</th><th>Hệ số \(k_{\text{veh}}\)</th><th>Lộ trình rẻ nhất (\(\text{CL} \to \text{DL}\))</th><th>Tổng chi phí thấp nhất</th><th>Tiết kiệm vs Nhanh nhất</th></tr></thead><tbody><tr><td>Xe tải nhẹ 1.5 tấn</td><td>10.5 L/100km</td><td>\(\times 0{,}55\)</td><td>CL → AP → TD → DA → BH → DQ → TP → BL → DIL → DL</td><td>719.222 đ</td><td>134.474 đ</td></tr><tr><td>Xe tải 8 tấn</td><td>17.5 L/100km</td><td>\(\times 0{,}80\)</td><td>CL → AP → TD → DA → BH → DQ → TP → BL → DIL → DL</td><td>1.182.370 đ</td><td>193.790 đ</td></tr><tr><td>Xe tải hạng trung 15 tấn (Diesel 0.05S)</td><td>24.0 L/100km</td><td>\(\times 1{,}00\)</td><td>CL → AP → TD → DA → BH → DQ → TP → BL → DIL → DL</td><td>1.607.936 đ</td><td>240.512 đ</td></tr><tr><td>Xe đầu kéo Container 40ft</td><td>34.0 L/100km</td><td>\(\times 1{,}45\)</td><td>CL → AP → TD → DA → BH → DQ → TP → BL → DIL → DL</td><td>2.282.576 đ</td><td>349.392 đ</td></tr></tbody></table></div>
+      </section>
+
+      <section id="sec5">
+        <h2>5 Phân tích độ nhạy theo hệ số \(\alpha\) và hiệu năng thuật toán</h2>
+        <div class="tbl-cap">Bảng 17. Biến thiên lộ trình tại các mốc \(\alpha \in \{0;\; 0{,}3;\; 0{,}5;\; 0{,}7;\; 1{,}0\}\)</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Tuyến</th><th>\(\alpha\)</th><th>Lộ trình đề xuất</th><th>Các trạm BOT đi qua</th><th>Thời gian</th><th>Tổng chi phí</th><th>\(W(\alpha)\)</th></tr></thead><tbody><tr><td>CL → DL</td><td>0.0</td><td>CL → AP → LT → DG → DQ → TP → BL → DIL → DL</td><td>4 (BOT Long Phước, BOT Dầu Giây (CT01), BOT Định Quán (QL20), BOT Liên Khương – Prenn)</td><td>256.2 p</td><td>1.848.448 đ</td><td>1.0000</td></tr><tr><td>CL → DL</td><td>0.3</td><td>CL → AP → LT → DG → DQ → TP → BL → DIL → DL</td><td>4 (BOT Long Phước, BOT Dầu Giây (CT01), BOT Định Quán (QL20), BOT Liên Khương – Prenn)</td><td>256.2 p</td><td>1.848.448 đ</td><td>1.0449</td></tr><tr><td>CL → DL</td><td>0.5</td><td>CL → NT → LT → DG → DQ → TP → BL → DIL → DL</td><td>3 (BOT Dầu Giây (CT01), BOT Định Quán (QL20), BOT Liên Khương – Prenn)</td><td>276.5 p</td><td>1.709.048 đ</td><td>1.0710</td></tr><tr><td>CL → DL</td><td>0.7</td><td>CL → AP → TD → DA → BH → DQ → TP → BL → DIL → DL</td><td>2 (BOT Định Quán (QL20), BOT Liên Khương – Prenn)</td><td>300.1 p</td><td>1.607.936 đ</td><td>1.0514</td></tr><tr><td>CL → DL</td><td>1.0</td><td>CL → AP → TD → DA → BH → DQ → TP → BL → DIL → DL</td><td>2 (BOT Định Quán (QL20), BOT Liên Khương – Prenn)</td><td>300.1 p</td><td>1.607.936 đ</td><td>1.0000</td></tr><tr><td>CL → PT</td><td>0.0</td><td>CL → AP → LT → DG → PT</td><td>3 (BOT Long Phước, BOT Dầu Giây (CT01), BOT Cao tốc DG–PT)</td><td>100.9 p</td><td>1.187.400 đ</td><td>1.0000</td></tr><tr><td>CL → PT</td><td>0.3</td><td>CL → AP → LT → DG → PT</td><td>3 (BOT Long Phước, BOT Dầu Giây (CT01), BOT Cao tốc DG–PT)</td><td>100.9 p</td><td>1.187.400 đ</td><td>1.1319</td></tr><tr><td>CL → PT</td><td>0.5</td><td>CL → AP → LT → DG → PT</td><td>3 (BOT Long Phước, BOT Dầu Giây (CT01), BOT Cao tốc DG–PT)</td><td>100.9 p</td><td>1.187.400 đ</td><td>1.2198</td></tr><tr><td>CL → PT</td><td>0.7</td><td>CL → NT → LT → DG → PT</td><td>2 (BOT Dầu Giây (CT01), BOT Cao tốc DG–PT)</td><td>121.2 p</td><td>1.048.000 đ</td><td>1.2496</td></tr><tr><td>CL → PT</td><td>1.0</td><td>CL → NT → PM → BR → HT → PT</td><td>0 (Không qua BOT)</td><td>198.9 p</td><td>824.832 đ</td><td>1.0000</td></tr></tbody></table></div>
+        <figure><img src="./output/figures/fig4_sensitivity_alpha.png" alt="Phân tích độ nhạy alpha" onclick="openLb(this.src)"/><figcaption>Hình 5. Đường bao dưới \(W^*(\alpha)\) và đồ thị bậc thang tại hai ngưỡng \(\alpha_1^* = 0{,}4769,\; \alpha_2^* = 0{,}5947\).</figcaption></figure>
+        <div class="tbl-cap">Bảng 18. Thời gian thực thi trung bình giữa \(\mathcal{O}((|V|+|E|)\log|V|)\) và \(\mathcal{O}(|V|^2)\) trên đồ thị thưa</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Số đỉnh \(|V|\)</th><th>Số cạnh \(|E|\)</th><th>Min-Heap (ms)</th><th>Mảng tuyến tính (ms)</th><th>Tỉ số mảng/heap</th></tr></thead><tbody><tr><td>24</td><td>48</td><td>0.0403</td><td>0.0862</td><td>2.14 lần</td></tr><tr><td>100</td><td>200</td><td>0.1698</td><td>0.5638</td><td>3.32 lần</td></tr><tr><td>250</td><td>500</td><td>0.5331</td><td>3.0076</td><td>5.64 lần</td></tr><tr><td>500</td><td>1000</td><td>1.0140</td><td>11.1359</td><td>10.98 lần</td></tr><tr><td>800</td><td>1600</td><td>1.9017</td><td>26.9641</td><td>14.18 lần</td></tr><tr><td>1200</td><td>2400</td><td>3.0451</td><td>61.4076</td><td>20.17 lần</td></tr></tbody></table></div>
+        <figure><img src="./output/figures/fig6_pareto_and_benchmark.png" alt="Pareto và Benchmark" onclick="openLb(this.src)"/><figcaption>Hình 6. Tập nghiệm Pareto (\(\text{CL} \to \text{DL}\)) và thời gian chạy giữa Binary Min-Heap với Mảng tuyến tính.</figcaption></figure>
+      </section>
+
+      <section id="sec6">
+        <h2>6 Giải đáp 5 câu hỏi vấn đáp và lưu ý mở rộng</h2>
+        <p><b>Câu 1 (Văn bản &amp; Infographic — Điều kiện Dijkstra với trọng số quy đổi):</b> Hàm mục tiêu của lộ trình phải có tính cộng tuyến tính \(w(P) = \sum_{(u,v) \in P} w(u, v)\) và mọi trọng số cạnh phải không âm \(w(u, v) \ge 0,\; \forall (u, v) \in E\). Tổng tiền nhiên liệu cộng phí BOT ở từng đoạn đều dương nên bảo toàn bất biến tham lam; nếu tồn tại cạnh âm \(w(u, v) < 0\), nhãn của đỉnh đã chốt trong tập \(S\) vẫn có thể giảm thêm qua đường vòng, làm mất tính đúng đắn.</p>
+
+        <p><b>Câu 2 (Văn bản — Chuẩn hóa chia tham chiếu so với Min–Max từng cạnh):</b> Chuẩn hóa Min–Max trừ hằng số \(c_{\min}\) và \(t_{\min}\) riêng trên mỗi cạnh sẽ sinh ra một thành phần âm tỉ lệ với số cạnh \(|P|\) của lộ trình:</p>
+        <div class="formula">
+          \[
+          \sum_{e \in P} \frac{c(e) - c_{\min}}{c_{\max} - c_{\min}} = \frac{C(P)}{c_{\max} - c_{\min}} - \frac{c_{\min}}{c_{\max} - c_{\min}} \cdot |P|
+          \]
+        </div>
+        <p>Số hạng trừ theo \(|P|\) gây thiên vị cho các lộ trình bị chia nhỏ thành nhiều cạnh ngắn. Trên tuyến \(\text{CL} \to \text{DL}\) tại \(\alpha = 0{,}5\), chuẩn hóa chia tham chiếu \((C_{\text{ref}}, T_{\text{ref}})\) chọn đúng lộ trình \(|P| = 8\) cạnh (\(W = 1{,}0710\)), trong khi Min–Max chọn nhầm lộ trình \(|P| = 11\) cạnh (\(W = 1{,}1422\), đắt hơn \(15.600\text{ đ}\) và chậm hơn \(34{,}0\text{ phút}\)).</p>
+        <figure><img src="./output/figures/fig5_normalization_proof.png" alt="Chứng minh lỗi Min-Max" onclick="openLb(this.src)"/><figcaption>Hình 7. Chứng minh sai lệch theo số cạnh \(|P|\) của chuẩn hóa Min–Max từng cạnh tại \(\alpha = 0{,}5\).</figcaption></figure>
+
+        <p><b>Câu 3 (Văn bản — Bước nhảy đột ngột tại \(\alpha^*\)):</b> Tập đường đi đơn \(\mathcal{P}_{st}\) trên đồ thị hữu hạn là tập rời rạc hữu hạn. Mỗi lộ trình \(P_i \in \mathcal{P}_{st}\) tạo một hàm bậc nhất theo \(\alpha\), nên hàm mục tiêu tối ưu là đường bao dưới tuyến tính từng khúc lõm:</p>
+        <div class="formula">
+          \[
+          W^*(\alpha) = \min_{P_i \in \mathcal{P}_{st}} \left[ \alpha \cdot \frac{C(P_i)}{C_{\text{ref}}} + (1 - \alpha) \cdot \frac{T(P_i)}{T_{\text{ref}}} \right], \qquad \alpha^* = \frac{\Delta \tilde{T}}{\Delta \tilde{T} - \Delta \tilde{C}}
+          \]
+        </div>
+        <p>với \(\Delta \tilde{C} = (C_1 - C_2)/C_{\text{ref}}\) và \(\Delta \tilde{T} = (T_1 - T_2)/T_{\text{ref}}\). Hàm \(W^*(\alpha)\) liên tục, nhưng lộ trình tối ưu \(P^*(\alpha)\) chuyển bậc đột ngột khi \(\alpha\) đi qua giao điểm \(\alpha^*\) nằm trên đường bao dưới.</p>
+
+        <p><b>Câu 4 (Infographic câu 2 — Nếu chỉ tối ưu khoảng cách \(\min_P \sum_{e \in P} d_e\), bỏ qua phí BOT):</b> Tuyến ngắn nhất theo kilômét thường đi thẳng qua các đoạn cao tốc có thu phí. Trên \(\text{CL} \to \text{DL}\), tuyến ngắn nhất \(280\text{ km}\) qua \(3\) BOT tốn \(1.709.048\text{ đ}\) (đắt hơn tuyến rẻ nhất \(286\text{ km}\) là \(101.112\text{ đ}\)). Trên \(\text{CL} \to \text{PT}\), tuyến ngắn nhất \(160\text{ km}\) qua \(2\) BOT tốn \(1.048.000\text{ đ}\) (đắt hơn tuyến ven biển \(169\text{ km}\) không BOT tới \(223.168\text{ đ}\)).</p>
+
+        <p><b>Câu 5 (Infographic câu 3 — Mở rộng yếu tố tắc đường theo khung giờ):</b> Thay thời gian cố định bằng hàm phụ thuộc thời điểm xuất phát \(t_{uv}(\tau)\). Nếu mạng thỏa điều kiện FIFO (xuất phát muộn hơn không thể đến đích sớm hơn):</p>
+        <div class="formula">
+          \[
+          \forall\, \tau_1 \le \tau_2:\quad \tau_1 + t_{uv}(\tau_1) \le \tau_2 + t_{uv}(\tau_2), \qquad d[v] \leftarrow \min\big(d[v],\; d[u] + t_{uv}(d[u])\big)
+          \]
+        </div>
+        <p>thì bài toán đường đi đến sớm nhất vẫn giải đúng bằng cấu trúc chọn nhãn nhỏ nhất của Dijkstra với độ phức tạp \(\mathcal{O}\big((|V| + |E|)\log |V|\big)\) khi mỗi phép tính \(t_{uv}(\tau)\) tốn \(\mathcal{O}(1)\).</p>
+
+        <div class="tbl-cap">Bảng 19. Các kịch bản demo kiểm chứng nhanh</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Kịch bản</th><th>Thao tác chính</th><th>Kết quả mong đợi</th></tr></thead><tbody><tr><td>Kiểm chứng đề bài</td><td>Chọn Ví dụ 1 hoặc Ví dụ 2 trên <code>web_demo.html</code>.</td><td>Hiển thị \(A \to C \to F\) (\(140.000\text{ đ}\)) và \(\text{TP.HCM} \to \text{BH} \to \text{BL}\) (\(280.000\text{ đ}\)).</td></tr><tr><td>Chạy từng bước Min-Heap</td><td>Bấm &#x27;Bước 1&#x27; hoặc &#x27;Chạy&#x27; trên bảng bên phải bản đồ.</td><td>Minh họa từng đỉnh \(u\) rời heap, cạnh nới lỏng (Relax) và nhãn \(d[v]\).</td></tr><tr><td>So sánh 3 tuyến Metro</td><td>Chọn \(\text{CL} \to \text{Đà Lạt}\) hoặc \(\text{CL} \to \text{Phan Thiết}\), bật chế độ Metro.</td><td>Vẽ song song 3 đường Nhanh nhất, Cân bằng và Rẻ nhất tránh đè nét.</td></tr><tr><td>Kéo tham số độ nhạy \(\alpha\)</td><td>Kéo thanh \(\alpha\) từ \(0{,}0\) qua mốc \(0{,}7\) và hai ngưỡng gãy \(\alpha_1^*, \alpha_2^*\).</td><td>Đồ thị nhảy bậc rõ rệt từ lộ trình 4 BOT sang lộ trình 2 BOT.</td></tr><tr><td>Đối chiếu lỗi Min–Max</td><td>Mở tab &#x27;Giải đáp Vấn đáp&#x27; và bật vẽ đường sai.</td><td>Min–Max chọn nhầm đường \(|P|=11\) cạnh thay vì \(|P|=8\) cạnh tại \(\alpha = 0{,}5\).</td></tr></tbody></table></div>
+      </section>
+
+      <section id="sec7">
+        <h2>7 Kết luận và Tài liệu tham khảo</h2>
+        <p>
+          Hệ thống đáp ứng đủ năm bước yêu cầu của Đề tài 11 và vượt qua 8/8 bài kiểm thử đối chiếu độc lập với Bellman–Ford và NetworkX.
+          Trên mạng \(|V|=24\) đỉnh, \(|E|=36\) cạnh và \(10\) trạm BOT, phương án tối ưu chi phí giúp tiết kiệm \(362.568\text{ đ}\) (\(30{,}5\%\)) trên tuyến \(\text{CL} \to \text{PT}\) và \(240.512\text{ đ}\) (\(13{,}0\%\)) trên tuyến \(\text{CL} \to \text{DL}\);
+          ở đồ thị \(|V|=1.200\) đỉnh, bản cài đặt Binary Min-Heap \(\mathcal{O}((|V|+|E|)\log|V|)\) nhanh hơn \(20{,}2\) lần bản mảng tuyến tính \(\mathcal{O}(|V|^2)\).
+        </p>
+        <ul>
+          <li>[1] Bùi Trọng Hiếu, <i>Ngân hàng 12 đề tài Bài tập lớn — Học phần Cấu trúc rời rạc</i>, Trường ĐH Giao thông Vận tải TP.HCM (UTH), Đề tài 11, tr. 33–35.</li>
+          <li>[2] Kenneth H. Rosen (2025 Release), <i>Discrete Mathematics and Its Applications</i>, McGraw-Hill, Chapter 10 (Section 10.6: Shortest-Path Problems), tr. 749–757.</li>
+          <li>[3] T. H. Cormen, C. E. Leiserson, R. L. Rivest, C. Stein (2022), <i>Introduction to Algorithms</i> (4th ed.), MIT Press, Chapter 22 (Section 22.3: Dijkstra's algorithm).</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.style.display='none'"><img id="lbImg" src="" alt="Phóng to hình" /></div>
+  <script>
+    function openLb(src) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lightbox").style.display = "flex";
+    }
+    const links = Array.from(document.querySelectorAll(".toc a[href^='#']"));
+    const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+    window.addEventListener("scroll", () => {
+      let active = 0;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= 140) active = i; });
+      links.forEach((a, i) => a.classList.toggle("active", i === active));
+    }, { passive: true });
+  </script>
+</body>
+</html>

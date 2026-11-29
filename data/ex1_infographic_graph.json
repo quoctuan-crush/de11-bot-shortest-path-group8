@@ -1,0 +1,156 @@
+{
+  "name": "Ví dụ 1 — Infographic (TP.HCM → Vũng Tàu)",
+  "num_nodes": 5,
+  "num_edges": 7,
+  "num_bot_stations": 3,
+  "default_vehicle": {
+    "id": "truck_15t",
+    "name": "Xe tải hạng trung 15 tấn (Diesel 0.05S)",
+    "fuel_l_per_100km": 24.0,
+    "fuel_price_vnd": 20000.0,
+    "toll_multiplier": 1.0,
+    "description": "Chuẩn: 4.800 đ/km"
+  },
+  "nodes": [
+    {
+      "id": "A",
+      "name": "TP.HCM",
+      "node_type": "hub",
+      "x": 10.0,
+      "y": 50.0,
+      "province": "TP.HCM"
+    },
+    {
+      "id": "B",
+      "name": "Biên Hòa",
+      "node_type": "city",
+      "x": 42.0,
+      "y": 82.0,
+      "province": "Đồng Nai"
+    },
+    {
+      "id": "C",
+      "name": "Long Thành",
+      "node_type": "junction",
+      "x": 42.0,
+      "y": 18.0,
+      "province": "Đồng Nai"
+    },
+    {
+      "id": "D",
+      "name": "Dầu Giây",
+      "node_type": "junction",
+      "x": 68.0,
+      "y": 62.0,
+      "province": "Đồng Nai"
+    },
+    {
+      "id": "F",
+      "name": "Vũng Tàu",
+      "node_type": "city",
+      "x": 90.0,
+      "y": 18.0,
+      "province": "BR-VT"
+    }
+  ],
+  "edges": [
+    {
+      "u": "A",
+      "v": "B",
+      "road_name": "QL1A (A–B)",
+      "road_type": "Quốc lộ",
+      "length_km": 12.0,
+      "speed_kmh": 45.0,
+      "time_min": 16.0,
+      "terrain_factor": 1.0,
+      "bot_name": "BOT Xa lộ HN",
+      "bot_fee_vnd": 20000,
+      "fuel_cost_vnd": 60000,
+      "total_cost_vnd": 80000
+    },
+    {
+      "u": "A",
+      "v": "C",
+      "road_name": "Cao tốc / QL51A (A–C)",
+      "road_type": "Quốc lộ",
+      "length_km": 10.0,
+      "speed_kmh": 55.0,
+      "time_min": 10.91,
+      "terrain_factor": 1.0,
+      "bot_name": "",
+      "bot_fee_vnd": 0,
+      "fuel_cost_vnd": 50000,
+      "total_cost_vnd": 50000
+    },
+    {
+      "u": "B",
+      "v": "C",
+      "road_name": "Đường kết nối (B–C)",
+      "road_type": "Tỉnh lộ",
+      "length_km": 6.0,
+      "speed_kmh": 45.0,
+      "time_min": 8.0,
+      "terrain_factor": 1.0,
+      "bot_name": "",
+      "bot_fee_vnd": 0,
+      "fuel_cost_vnd": 30000,
+      "total_cost_vnd": 30000
+    },
+    {
+      "u": "B",
+      "v": "D",
+      "road_name": "QL1A (B–D)",
+      "road_type": "Quốc lộ",
+      "length_km": 14.0,
+      "speed_kmh": 50.0,
+      "time_min": 16.8,
+      "terrain_factor": 1.0,
+      "bot_name": "",
+      "bot_fee_vnd": 0,
+      "fuel_cost_vnd": 70000,
+      "total_cost_vnd": 70000
+    },
+    {
+      "u": "C",
+      "v": "D",
+      "road_name": "Cao tốc LT–DG (C–D)",
+      "road_type": "Cao tốc",
+      "length_km": 8.0,
+      "speed_kmh": 80.0,
+      "time_min": 6.0,
+      "terrain_factor": 1.0,
+      "bot_name": "BOT Dầu Giây",
+      "bot_fee_vnd": 20000,
+      "fuel_cost_vnd": 40000,
+      "total_cost_vnd": 60000
+    },
+    {
+      "u": "C",
+      "v": "F",
+      "road_name": "QL51 (C–F)",
+      "road_type": "Quốc lộ",
+      "length_km": 18.0,
+      "speed_kmh": 55.0,
+      "time_min": 19.64,
+      "terrain_factor": 1.0,
+      "bot_name": "",
+      "bot_fee_vnd": 0,
+      "fuel_cost_vnd": 90000,
+      "total_cost_vnd": 90000
+    },
+    {
+      "u": "D",
+      "v": "F",
+      "road_name": "QL56 – VT (D–F)",
+      "road_type": "Quốc lộ",
+      "length_km": 16.0,
+      "speed_kmh": 50.0,
+      "time_min": 19.2,
+      "terrain_factor": 1.0,
+      "bot_name": "BOT QL56",
+      "bot_fee_vnd": 30000,
+      "fuel_cost_vnd": 80000,
+      "total_cost_vnd": 110000
+    }
+  ]
+}

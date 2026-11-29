@@ -1,0 +1,128 @@
+{
+  "name": "Ví dụ 2 — Bảng trích đoạn (TP.HCM → Bảo Lộc)",
+  "num_nodes": 5,
+  "num_edges": 5,
+  "num_bot_stations": 2,
+  "default_vehicle": {
+    "id": "truck_15t",
+    "name": "Xe tải hạng trung 15 tấn (Diesel 0.05S)",
+    "fuel_l_per_100km": 24.0,
+    "fuel_price_vnd": 20000.0,
+    "toll_multiplier": 1.0,
+    "description": "Chuẩn: 4.800 đ/km"
+  },
+  "nodes": [
+    {
+      "id": "HCM",
+      "name": "TP.HCM",
+      "node_type": "hub",
+      "x": 10.0,
+      "y": 50.0,
+      "province": "TP.HCM"
+    },
+    {
+      "id": "BOT_LT",
+      "name": "Trạm thu phí Long Thành",
+      "node_type": "bot",
+      "x": 40.0,
+      "y": 22.0,
+      "province": "Đồng Nai"
+    },
+    {
+      "id": "BOT_DG",
+      "name": "Trạm thu phí Dầu Giây",
+      "node_type": "bot",
+      "x": 70.0,
+      "y": 22.0,
+      "province": "Đồng Nai"
+    },
+    {
+      "id": "BH_QL1A",
+      "name": "Biên Hòa (QL1A)",
+      "node_type": "city",
+      "x": 45.0,
+      "y": 78.0,
+      "province": "Đồng Nai"
+    },
+    {
+      "id": "BL",
+      "name": "Bảo Lộc",
+      "node_type": "city",
+      "x": 92.0,
+      "y": 50.0,
+      "province": "Lâm Đồng"
+    }
+  ],
+  "edges": [
+    {
+      "u": "HCM",
+      "v": "BOT_LT",
+      "road_name": "Cao tốc LT–DG (đoạn 1)",
+      "road_type": "Cao tốc",
+      "length_km": 10.0,
+      "speed_kmh": 90.0,
+      "time_min": 6.67,
+      "terrain_factor": 1.0,
+      "bot_name": "",
+      "bot_fee_vnd": 0,
+      "fuel_cost_vnd": 50000,
+      "total_cost_vnd": 50000
+    },
+    {
+      "u": "BOT_LT",
+      "v": "BOT_DG",
+      "road_name": "Cao tốc LT–DG (đoạn 2)",
+      "road_type": "Cao tốc",
+      "length_km": 24.0,
+      "speed_kmh": 100.0,
+      "time_min": 14.4,
+      "terrain_factor": 1.0,
+      "bot_name": "BOT Long Thành – Dầu Giây",
+      "bot_fee_vnd": 60000,
+      "fuel_cost_vnd": 60000,
+      "total_cost_vnd": 120000
+    },
+    {
+      "u": "BOT_DG",
+      "v": "BL",
+      "road_name": "Cao tốc / QL20 (đoạn 3)",
+      "road_type": "Cao tốc",
+      "length_km": 36.0,
+      "speed_kmh": 80.0,
+      "time_min": 27.0,
+      "terrain_factor": 1.0,
+      "bot_name": "BOT Dầu Giây – Bảo Lộc",
+      "bot_fee_vnd": 50000,
+      "fuel_cost_vnd": 130000,
+      "total_cost_vnd": 180000
+    },
+    {
+      "u": "HCM",
+      "v": "BH_QL1A",
+      "road_name": "QL1A (TP.HCM – Biên Hòa)",
+      "road_type": "Quốc lộ",
+      "length_km": 12.0,
+      "speed_kmh": 45.0,
+      "time_min": 16.0,
+      "terrain_factor": 1.0,
+      "bot_name": "",
+      "bot_fee_vnd": 0,
+      "fuel_cost_vnd": 60000,
+      "total_cost_vnd": 60000
+    },
+    {
+      "u": "BH_QL1A",
+      "v": "BL",
+      "road_name": "QL1A – QL20 (Biên Hòa – Bảo Lộc)",
+      "road_type": "Quốc lộ",
+      "length_km": 44.0,
+      "speed_kmh": 50.0,
+      "time_min": 52.8,
+      "terrain_factor": 1.0,
+      "bot_name": "",
+      "bot_fee_vnd": 0,
+      "fuel_cost_vnd": 220000,
+      "total_cost_vnd": 220000
+    }
+  ]
+}

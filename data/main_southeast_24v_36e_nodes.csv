@@ -1,0 +1,25 @@
+﻿id,name,node_type,province,x,y
+CL,Cảng Cát Lái,port,TP.HCM,8.0,22.0
+AP,Nút giao An Phú,junction,TP.HCM,13.0,38.0
+TD,Ngã tư Thủ Đức,junction,TP.HCM,15.0,54.0
+DA,TP. Dĩ An,city,Bình Dương,11.0,69.0
+TDM,Thủ Dầu Một,city,Bình Dương,8.0,84.0
+CT,Chơn Thành,junction,Bình Phước,24.0,94.0
+DX,TP. Đồng Xoài,city,Bình Phước,43.0,94.0
+BH,TP. Biên Hòa,hub,Đồng Nai,29.0,58.0
+TB,Trảng Bom,city,Đồng Nai,43.0,58.0
+NT,Nhơn Trạch,hub,Đồng Nai,21.0,14.0
+LT,Long Thành,junction,Đồng Nai,33.0,31.0
+PM,Cảng Phú Mỹ,port,BR-VT,34.0,13.0
+BR,TP. Bà Rịa,city,BR-VT,48.0,11.0
+VT,TP. Vũng Tàu,city,BR-VT,61.0,6.0
+DG,Nút giao Dầu Giây,junction,Đồng Nai,57.0,51.0
+LK,TP. Long Khánh,city,Đồng Nai,66.0,39.0
+XL,Xuân Lộc,city,Đồng Nai,77.0,36.0
+HT,Hàm Tân,junction,Bình Thuận,75.0,18.0
+PT,TP. Phan Thiết,city,Bình Thuận,93.0,26.0
+DQ,Định Quán,city,Đồng Nai,59.0,71.0
+TP,Tân Phú,city,Đồng Nai,70.0,79.0
+BL,TP. Bảo Lộc,city,Lâm Đồng,81.0,82.0
+DIL,Di Linh,city,Lâm Đồng,89.0,67.0
+DL,TP. Đà Lạt,city,Lâm Đồng,95.0,93.0

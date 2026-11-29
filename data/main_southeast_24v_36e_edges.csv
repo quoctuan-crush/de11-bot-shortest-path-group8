@@ -1,0 +1,37 @@
+﻿u,v,road_name,road_type,length_km,speed_kmh,time_min,terrain_factor,bot_name,bot_fee_vnd,fuel_cost_vnd,total_cost_vnd
+CL,AP,Đường Đồng Văn Cống – Mai Chí Thọ,Quốc lộ,10.0,42.0,14.29,1.0,,0,48000,48000
+CL,NT,Phà Cát Lái – ĐT769,Tỉnh lộ,16.0,34.0,28.24,1.0,,0,76800,76800
+AP,TD,Xa lộ Hà Nội (An Phú – Thủ Đức),Quốc lộ,11.0,45.0,14.67,1.0,,0,52800,52800
+TD,DA,QL1K (Thủ Đức – Dĩ An),Quốc lộ,9.0,48.0,11.25,1.0,,0,43200,43200
+TD,BH,QL1A (Thủ Đức – Biên Hòa),Quốc lộ,18.0,46.0,23.48,1.0,BOT Cầu Đồng Nai,45000,86400,131400
+DA,BH,Đường Mỹ Phước – Tân Vạn (Dĩ An – Biên Hòa),Tỉnh lộ,14.0,52.0,16.15,1.0,,0,67200,67200
+DA,TDM,QL13 (Dĩ An – Thủ Dầu Một),Quốc lộ,17.0,48.0,21.25,1.0,BOT QL13 (Lái Thiêu),35000,81600,116600
+TDM,CT,QL13 (Thủ Dầu Một – Chơn Thành),Quốc lộ,48.0,65.0,44.31,1.0,BOT Bàu Bàng,40000,230400,270400
+CT,DX,QL14 (Chơn Thành – Đồng Xoài),Quốc lộ,32.0,68.0,28.24,1.0,,0,153600,153600
+BH,DX,ĐT768 – ĐT741 (Biên Hòa – Đồng Xoài),Tỉnh lộ,64.0,56.0,68.57,1.02,,0,313344,313344
+AP,LT,Cao tốc TP.HCM – Long Thành,Cao tốc,27.0,100.0,16.2,1.0,BOT Long Phước,125000,129600,254600
+LT,DG,Cao tốc Long Thành – Dầu Giây,Cao tốc,28.0,105.0,16.0,1.0,BOT Dầu Giây (CT01),135000,134400,269400
+NT,LT,ĐT769 – HL19 (Nhơn Trạch – Long Thành),Tỉnh lộ,18.0,48.0,22.5,1.0,,0,86400,86400
+BH,LT,QL51 (Biên Hòa – Long Thành),Quốc lộ,22.0,54.0,24.44,1.0,,0,105600,105600
+BH,TB,QL1A (Biên Hòa – Trảng Bom),Quốc lộ,19.0,52.0,21.92,1.0,,0,91200,91200
+TB,DG,QL1A (Trảng Bom – Dầu Giây),Quốc lộ,21.0,56.0,22.5,1.0,BOT Trảng Bom (QL1A),45000,100800,145800
+LT,TB,ĐT769 (Long Thành – Trảng Bom),Tỉnh lộ,24.0,46.0,31.3,1.0,,0,115200,115200
+NT,PM,Đường Liên Cảng Cái Mép – Phước An,Tỉnh lộ,22.0,55.0,24.0,1.0,,0,105600,105600
+LT,PM,Cao tốc Biên Hòa – Vũng Tàu (đoạn LT–PM),Cao tốc,23.0,95.0,14.53,1.0,BOT Phú Mỹ (CT),80000,110400,190400
+PM,BR,QL51 (Phú Mỹ – Bà Rịa),Quốc lộ,21.0,56.0,22.5,1.0,,0,100800,100800
+BR,VT,QL51B (Bà Rịa – Vũng Tàu),Quốc lộ,20.0,58.0,20.69,1.0,,0,96000,96000
+LT,BR,ĐT765 – Ngãi Giao (Long Thành – Bà Rịa),Tỉnh lộ,42.0,50.0,50.4,1.02,,0,205632,205632
+BR,HT,QL55 ven biển (Bà Rịa – Hàm Tân),Quốc lộ,64.0,54.0,71.11,1.03,,0,316416,316416
+DG,LK,QL1A (Dầu Giây – Long Khánh),Quốc lộ,18.0,55.0,19.64,1.0,,0,86400,86400
+DG,PT,Cao tốc Dầu Giây – Phan Thiết (CT01),Cao tốc,98.0,108.0,54.44,1.0,BOT Cao tốc DG–PT,145000,470400,615400
+LK,XL,QL1A (Long Khánh – Xuân Lộc),Quốc lộ,26.0,54.0,28.89,1.0,,0,124800,124800
+XL,HT,ĐT766 – QL55 (Xuân Lộc – Hàm Tân),Tỉnh lộ,34.0,48.0,42.5,1.04,,0,169728,169728
+XL,PT,QL1A (Xuân Lộc – Phan Thiết),Quốc lộ,66.0,58.0,68.28,1.0,,0,316800,316800
+HT,PT,QL55 – ĐT719 (Hàm Tân – Phan Thiết),Tỉnh lộ,46.0,52.0,53.08,1.02,,0,225216,225216
+DG,DQ,QL20 (Dầu Giây – Định Quán),Quốc lộ,34.0,62.0,32.9,1.02,,0,166464,166464
+BH,DQ,ĐT768 – ĐT762 (Biên Hòa – Trị An – Định Quán),Tỉnh lộ,58.0,52.0,66.92,1.03,,0,286752,286752
+DQ,TP,QL20 (Định Quán – Tân Phú),Quốc lộ,22.0,62.0,21.29,1.02,BOT Định Quán (QL20),45000,107712,152712
+TP,BL,QL20 – Đèo Bảo Lộc (Tân Phú – Bảo Lộc),Quốc lộ,54.0,46.0,70.43,1.18,,0,305856,305856
+DX,BL,ĐT741 – Đạ Tẻh – Đèo B40 (Đồng Xoài – Bảo Lộc),Tỉnh lộ,112.0,52.0,129.23,1.12,,0,602112,602112
+BL,DIL,QL20 (Bảo Lộc – Di Linh),Quốc lộ,36.0,60.0,36.0,1.06,,0,183168,183168
+DIL,DL,Cao tốc Liên Khương – Prenn (Di Linh – Đà Lạt),Cao tốc,72.0,88.0,49.09,1.08,BOT Liên Khương – Prenn,95000,373248,468248

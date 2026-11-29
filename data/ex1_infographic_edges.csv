@@ -1,0 +1,8 @@
+﻿u,v,road_name,road_type,length_km,speed_kmh,time_min,terrain_factor,bot_name,bot_fee_vnd,fuel_cost_vnd,total_cost_vnd
+A,B,QL1A (A–B),Quốc lộ,12.0,45.0,16.0,1.0,BOT Xa lộ HN,20000,60000,80000
+A,C,Cao tốc / QL51A (A–C),Quốc lộ,10.0,55.0,10.91,1.0,,0,50000,50000
+B,C,Đường kết nối (B–C),Tỉnh lộ,6.0,45.0,8.0,1.0,,0,30000,30000
+B,D,QL1A (B–D),Quốc lộ,14.0,50.0,16.8,1.0,,0,70000,70000
+C,D,Cao tốc LT–DG (C–D),Cao tốc,8.0,80.0,6.0,1.0,BOT Dầu Giây,20000,40000,60000
+C,F,QL51 (C–F),Quốc lộ,18.0,55.0,19.64,1.0,,0,90000,90000
+D,F,QL56 – VT (D–F),Quốc lộ,16.0,50.0,19.2,1.0,BOT QL56,30000,80000,110000

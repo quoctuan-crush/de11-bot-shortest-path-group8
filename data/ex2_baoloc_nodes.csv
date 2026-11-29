@@ -1,0 +1,6 @@
+﻿id,name,node_type,province,x,y
+HCM,TP.HCM,hub,TP.HCM,10.0,50.0
+BOT_LT,Trạm thu phí Long Thành,bot,Đồng Nai,40.0,22.0
+BOT_DG,Trạm thu phí Dầu Giây,bot,Đồng Nai,70.0,22.0
+BH_QL1A,Biên Hòa (QL1A),city,Đồng Nai,45.0,78.0
+BL,Bảo Lộc,city,Lâm Đồng,92.0,50.0

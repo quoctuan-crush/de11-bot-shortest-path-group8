@@ -1,0 +1,6 @@
+﻿u,v,road_name,road_type,length_km,speed_kmh,time_min,terrain_factor,bot_name,bot_fee_vnd,fuel_cost_vnd,total_cost_vnd
+HCM,BOT_LT,Cao tốc LT–DG (đoạn 1),Cao tốc,10.0,90.0,6.67,1.0,,0,50000,50000
+BOT_LT,BOT_DG,Cao tốc LT–DG (đoạn 2),Cao tốc,24.0,100.0,14.4,1.0,BOT Long Thành – Dầu Giây,60000,60000,120000
+BOT_DG,BL,Cao tốc / QL20 (đoạn 3),Cao tốc,36.0,80.0,27.0,1.0,BOT Dầu Giây – Bảo Lộc,50000,130000,180000
+HCM,BH_QL1A,QL1A (TP.HCM – Biên Hòa),Quốc lộ,12.0,45.0,16.0,1.0,,0,60000,60000
+BH_QL1A,BL,QL1A – QL20 (Biên Hòa – Bảo Lộc),Quốc lộ,44.0,50.0,52.8,1.0,,0,220000,220000

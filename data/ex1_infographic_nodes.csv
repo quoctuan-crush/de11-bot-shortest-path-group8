@@ -1,0 +1,6 @@
+﻿id,name,node_type,province,x,y
+A,TP.HCM,hub,TP.HCM,10.0,50.0
+B,Biên Hòa,city,Đồng Nai,42.0,82.0
+C,Long Thành,junction,Đồng Nai,42.0,18.0
+D,Dầu Giây,junction,Đồng Nai,68.0,62.0
+F,Vũng Tàu,city,BR-VT,90.0,18.0

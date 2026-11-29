@@ -1,0 +1,5 @@
+# Lõi thuật toán (src/), main.py và tests/test_all.py chạy trực tiếp trên Python 3.10+ chuẩn (không cần cài gì thêm).
+# 3 thư viện tuỳ chọn dưới đây chỉ dùng nếu muốn chạy thêm đối chiếu NetworkX hoặc bật FastAPI server:
+networkx>=3.2.1
+fastapi>=0.110.0
+uvicorn>=0.29.0

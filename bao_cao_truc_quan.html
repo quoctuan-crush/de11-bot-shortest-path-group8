@@ -124,6 +124,7 @@
       <a href="#sec7">7 Kết luận &amp; Tài liệu tham khảo</a>
       <div class="toc-actions">
         <a href="./web_demo.html" target="_blank" class="btn btn-primary">Mở Web Demo tương tác →</a>
+        <a href="https://github.com/quoctuan-crush/de11-bot-shortest-path-group8" target="_blank" rel="noopener" class="btn">Mã nguồn GitHub ↗</a>
         <button type="button" class="btn" onclick="window.print()">In / Xuất PDF (A4)</button>
       </div>
     </aside>
@@ -141,7 +142,7 @@
             <div><b>Giảng viên hướng dẫn:</b> Bùi Trọng Hiếu</div>
             <div><b>Nhóm thực hiện:</b> Nhóm 8 (5 thành viên)</div>
             <div><b>Liên hệ GVHD:</b> 0913156900 · hieu.bui@ut.edu.vn</div>
-            <div><b>Ngành áp dụng:</b> Kinh tế vận tải / XD CTGT</div>
+            <div><b>GitHub Repo:</b> <a href="https://github.com/quoctuan-crush/de11-bot-shortest-path-group8" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">quoctuan-crush/de11-bot-shortest-path-group8</a></div>
             <div><b>Chuẩn đầu ra:</b> CLO1, CLO2, CLO3 · Rubric A5.4</div>
           </div>
         </div>
@@ -179,6 +180,13 @@
         <p style="font-size:13.5px;color:var(--muted);margin-top:4px;">
           Trong đó \(C_{\text{ref}} = \min_{P \in \mathcal{P}_{st}} C(P) > 0\) là chi phí của lộ trình rẻ nhất và \(T_{\text{ref}} = \min_{P \in \mathcal{P}_{st}} T(P) > 0\) là thời gian của lộ trình nhanh nhất giữa cặp đỉnh \((s, t)\), bảo toàn tính cộng tuyến tính dọc theo mọi lộ trình \(P\).
         </p>
+        <h3>Đóng góp mới nổi bật so với các ứng dụng dẫn đường hiện có (Google Maps, Apple Maps, VietMap)</h3>
+        <ul style="font-size:13.5px;margin:6px 0 14px;padding-left:20px;">
+          <li><b>Tối ưu tổng chi phí thực trả (Nhiên liệu + BOT) theo tải trọng xe &amp; địa hình:</b> Thay vì chỉ có công tắc nhị phân <i>“Tránh trạm thu phí”</i> như Google Maps, hệ thống quy đổi gộp tiền nhiên liệu (xét hệ số đèo dốc \(\gamma_{uv}\)) cộng biểu phí BOT theo 4 nhóm tải trọng xe (\(1{,}5\) tấn, \(8\) tấn, \(15\) tấn, Container \(40\text{ft}\)) và bóc tách từng trạm BOT đi qua.</li>
+          <li><b>Điều chỉnh liên tục hệ số ưu tiên \(\alpha \in [0, 1]\) &amp; giải chính xác ngưỡng chuyển tuyến \(\alpha^*\):</b> Tự động tìm toàn bộ nghiệm được hỗ trợ trên đường bao dưới bằng <i>Dichotomic Search</i>, giải tọa độ giao điểm \(\alpha^*\) và phân tách nghiệm Pareto bị khuất lõm.</li>
+          <li><b>Chứng minh toán học &amp; thực nghiệm sai lệch số cạnh \(|P|\) của chuẩn hóa Min–Max từng cạnh:</b> Đối chứng trực tiếp việc Min–Max chọn nhầm lộ trình \(11\) cạnh đắt hơn và chậm hơn lộ trình \(8\) cạnh chuẩn hóa tham chiếu \((C_{\text{ref}}, T_{\text{ref}})\).</li>
+          <li><b>Trực quan hóa hộp trắng (White-box) từng bước giải thuật:</b> Giao diện <code>web_demo.html</code> chạy độc lập offline, mô phỏng trực tiếp từng bước rút đỉnh khỏi <code>Binary Min-Heap</code>, nới lỏng cạnh (<i>Relax</i>) và so sánh song song 3 lộ trình kiểu Metro.</li>
+        </ul>
         <div class="tbl-cap">Bảng 1. Đối chiếu năm bước thực hiện theo Đề tài 11</div>
         <div class="tbl-wrap"><table><thead><tr><th>Bước trong đề</th><th>Input</th><th>Output đạt được trong bài làm</th></tr></thead><tbody><tr><td>1. Xây dựng đồ thị trọng số chi phí quy đổi</td><td>Dữ liệu các đoạn đường kèm \(d_{uv}\), định mức nhiên liệu \(q\) và phí \(b_{\text{BOT}}(u, v)\).</td><td>Đồ thị \(|V|=24\) đỉnh, \(|E|=36\) cạnh trọng số \(w_{\text{cost}}(u,v) > 0\) nhất quán đơn vị VNĐ.</td></tr><tr><td>2. Cài đặt Dijkstra tìm lộ trình chi phí thấp nhất</td><td>Đồ thị chi phí \(G\), điểm xuất phát \(s\), điểm đích \(t\).</td><td>Lộ trình tối ưu \(P^*\), tổng chi phí \(\min C(P)\) và danh sách các trạm BOT đi qua.</td></tr><tr><td>3. Xây dựng đồ thị thời gian song song</td><td>Cùng tập đỉnh và cạnh, trọng số là thời gian \(t(u, v)\) (phút).</td><td>Tìm lộ trình nhanh nhất \(\min T(P)\) để so sánh đánh đổi với lộ trình rẻ nhất và ngắn nhất.</td></tr><tr><td>4. Bài toán đa tiêu chí trọng số kết hợp</td><td>Hệ số ưu tiên \(\alpha \in [0, 1]\) (mẫu đề bài \(\alpha = 0{,}7\)).</td><td>Trọng số chuẩn hóa \(w_{\alpha}(e) = \alpha \frac{C(e)}{C_{\text{ref}}} + (1-\alpha)\frac{T(e)}{T_{\text{ref}}}\) tìm lộ trình cân bằng.</td></tr><tr><td>5. Báo cáo phân tích độ nhạy theo \(\alpha\)</td><td>Quét năm mốc \(\alpha \in \{0;\; 0{,}3;\; 0{,}5;\; 0{,}7;\; 1{,}0\}\) và tìm ngưỡng gãy.</td><td>Đồ thị bậc thang và nghiệm chính xác \(\alpha^*\) (\(\text{CL} \to \text{DL}: \alpha_1^* \approx 0{,}4769,\; \alpha_2^* \approx 0{,}5947\)).</td></tr></tbody></table></div>
         <div class="tbl-cap">Bảng 2. Đối chiếu chuẩn đầu ra CLO1–CLO3 và Rubric A5.4</div>

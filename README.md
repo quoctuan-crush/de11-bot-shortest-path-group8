@@ -8,6 +8,7 @@
 - **Học phần:** Cấu trúc rời rạc (Chương 8: Thuật toán Dijkstra trên trọng số phức hợp, Đa tiêu chí và Phân tích độ nhạy)
 - **Giảng viên hướng dẫn:** Bùi Trọng Hiếu · SĐT: `0913156900` · Email: `hieu.bui@ut.edu.vn`
 - **Nhóm thực hiện:** **Nhóm 8** (Phạm Quốc Tuấn, Nguyễn Đình Minh Trọng, Trương Đức Tài, Nguyễn Thị Ngọc Ánh, Nguyễn Quốc Trung)
+- **Liên kết GitHub Repository:** [https://github.com/quoctuan-crush/de11-bot-shortest-path-group8](https://github.com/quoctuan-crush/de11-bot-shortest-path-group8)
 
 ## 1. Cấu trúc dự án (Khớp 100% Bảng 4 & Phụ lục Báo cáo Word)
 ```text
@@ -35,8 +36,10 @@ De11_BOT_ShortestPath/
 - **Chứng minh toán học & thực nghiệm sai lệch chuẩn hóa Min–Max từng cạnh:** Đối chứng trực tiếp chỉ ra chuẩn hóa Min–Max từng cạnh sinh số hạng phạt theo số chặng $|P|$ (chọn sai lộ trình 11 cạnh thay vì 8 cạnh).
 - **Trực quan hóa hộp trắng (White-box) từng bước giải thuật:** Giao diện độc lập `web_demo.html` mô phỏng trực tiếp từng bước rút đỉnh khỏi `Binary Min-Heap`, nới lỏng cạnh (*Relax*), bảng nhãn $d[v]$ và vẽ song song kiểu Metro.
 
-## 3. Lệnh chạy nhanh khi lên bảo vệ / vấn đáp
+## 3. Lệnh tải từ GitHub và chạy nhanh khi lên bảo vệ / vấn đáp
 ```bash
+git clone https://github.com/quoctuan-crush/de11-bot-shortest-path-group8.git
+cd de11-bot-shortest-path-group8
 python tests/test_all.py      # Chạy 8 bài kiểm thử tự động (0.01s -> OK)
 python main.py --all          # Kiểm chứng 2 ví dụ đề bài + phân tích tuyến Cát Lái → Đà Lạt
 python main.py --interactive  # Nhập điểm đi, điểm đến, loại xe và hệ số α trực tiếp từ bàn phím
